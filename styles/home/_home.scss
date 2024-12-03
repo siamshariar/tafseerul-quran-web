@@ -1,0 +1,203 @@
+// home sections
+.h-banner,
+.h-papers,
+.h-about,
+.h-articles {
+	// background-color: #f4f4f4;
+}
+
+.h-recent,
+.h-books,
+.h-lectures,
+.h-organization {
+	// background-color: #f8f8f8;
+}
+
+.h-tafseer {
+}
+.h-newsletter {
+}
+// ----------------------------------------------
+.side-nav {
+	width: 300px;
+	height: 100vh;
+	background: #f9f9f9;
+	position: fixed;
+	overflow: auto;
+	// margin-top: -5.25rem;
+}
+.content {
+	min-height: 100%;
+	padding-bottom: 302px;
+	padding-top: 96px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	background-color: #f9f9f9;
+}
+// .content_without_footer {
+// 	min-height: 110vh;
+// 	padding-bottom: 225px;
+// }
+
+.main-content {
+	//background-color: #e6eff4;
+	// background-color: #f4f4f4;
+	// border-top-left-radius: 30px;
+	// padding: 1px;
+}
+
+.quote1.h3-quote {
+	background-color: unset;
+}
+.quote1 {
+	.h3-quote-right {
+		margin: 0;
+		width: 50%;
+		position: relative;
+		// needed if img used
+		padding-top: 50%;
+		margin: auto;
+		.card-r {
+			box-shadow: none;
+		}
+	}
+	.h3-quote-left {
+		// padding-right: 2rem;
+		// border-right: 5px solid #edf2f7;
+		// align-items: flex-start;
+		.btn-r {
+			background-color: #155197;
+			margin-left: auto;
+			margin-right: auto;
+			min-width: 140px;
+			font-size: 20px;
+			&:hover {
+				background-color: #718096;
+				border-color: #718096;
+			}
+		}
+	}
+	.col-r {
+		margin-bottom: 0;
+	}
+}
+.quote1 .h3-quote-left h2 {
+	font-size: 1.25rem;
+}
+.quote1 .recent-ctn {
+	padding-top: 56.25%;
+}
+.quote1 .recent-ctn {
+	width: 100%;
+	margin: auto;
+}
+.quote1 {
+	.h3-quote-right__wrap {
+		margin: auto;
+	}
+	.quote-right-text {
+		font-size: 1.25rem;
+		font-family: "Kalpurush";
+		margin: auto;
+		text-align: center;
+		margin-top: 1rem;
+		font-weight: 600;
+		color: #2d3748;
+		display: block;
+	}
+}
+// .h-assunnah-trust .h3-quote-left {
+// 	align-items: center;
+// }
+// .h-assunnah-trust .h3-quote-right {
+// 	margin: 2rem 0;
+// }
+// .h-assunnah-trust .h3-quote-right h2 {
+// 	display: -webkit-box;
+// 	-webkit-line-clamp: 8;
+// 	-webkit-box-orient: vertical;
+// 	overflow: hidden;
+// 	line-height: 1.4;
+// 	word-break: break-word;
+// }
+// .h-assunnah-trust .col-r {
+// 	margin-bottom: 0;
+// }
+
+.see-more-1 {
+	color: var(--main-color);
+	font-size: 1.1rem;
+	font-weight: 600;
+}
+
+.h-sec .hoverable-card {
+	padding-top: 8px !important;
+}
+
+// ========= tafseerul Quran ===================
+
+@media only screen and (max-width: 1280px) {
+	.quote1 .h3-quote-left h2,
+	.quote1 .quote-right-text {
+		font-size: 18px;
+	}
+}
+@media only screen and (max-width: 1024px) {
+	.quote1 .h3-quote-left .btn-r {
+		font-size: 18px;
+		min-width: 110px;
+		line-height: 2rem;
+	}
+}
+@media only screen and (max-width: 992px) {
+	.content {
+		padding-bottom: 342px;
+	}
+}
+@media only screen and (max-width: 768px) {
+	.content {
+		//padding-bottom: 38px;
+		padding-bottom: 0px;
+		padding-top: 56px;
+	}
+	.quote1 .h3-quote-left h2 {
+		// font-size: 1.5rem;
+	}
+	.h-sec.h-banner {
+		padding-top: 1rem;
+	}
+}
+// responsive
+@media only screen and (max-width: 600px) {
+	.quote1 .row-r {
+		display: block;
+	}
+	.quote1 .h3-quote-left {
+		align-items: center;
+		margin-bottom: 1rem;
+		height: 250px;
+		h2 {
+			text-align: center;
+			margin-bottom: 1rem;
+		}
+		.btn-r {
+			margin-left: auto;
+			margin-right: auto;
+		}
+	}
+	.banner-bottom .col-r:first-child {
+		padding-right: 0 !important;
+	}
+	.banner-bottom .col-r:last-child {
+		padding-left: 0 !important;
+	}
+	.quote1 .h3-quote-right {
+		img {
+			cursor: pointer;
+		}
+	}
+	.recent-slider {
+		margin: 0;
+	}
+}

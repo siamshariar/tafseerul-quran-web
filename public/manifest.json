@@ -1,0 +1,39 @@
+{
+  "short_name": "Tafseerul Quran",
+  "name": "Tafseerul Quran",
+  "icons":[
+    {
+      "sizes":"192x192",
+      "type":"image/png",
+      "src":"/img/app/Tafseerul_Quran_App_Logo_192.jpg"
+    },
+    {
+      "sizes":"256x256",
+      "type":"image/png",
+      "src":"/img/app/Tafseerul_Quran_App_Logo_256.jpg"
+    },
+    {
+      "sizes":"384x384",
+      "type":"image/png",
+      "src":"/img/app/Tafseerul_Quran_App_Logo_384.jpg"
+    },
+    {
+      "sizes":"512x512",
+      "type":"image/png",
+      "src":"/img/app/Tafseerul_Quran_App_Logo.jpg"
+    },
+    {
+      "sizes":"256x256",
+      "type":"image/png",
+      "src":"/img/app/Tafseerul_Quran_App_Logo_256.jpg",
+      "purpose":"maskable"
+    }
+  ],
+  "id": "/?source=pwa",
+  "start_url": "/?source=pwa",
+  "background_color": "#ffffff",
+  "display": "standalone",
+  "scope": "/",
+  "theme_color": "#ffffff",
+  "description": "Official app of Tafseerul Quran"
+}

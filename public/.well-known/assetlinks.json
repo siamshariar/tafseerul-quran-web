@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.deeniinfotech.tafseerulquran",
+      "sha256_cert_fingerprints": [
+        "02:87:AF:29:7A:42:17:7A:76:7D:19:E1:57:CA:B4:60:30:16:74:EC:F6:FD:1A:A8:6F:3C:40:73:41:44:9A:E3",
+        "70:48:3A:99:1A:3A:1A:B4:1F:F5:52:FE:A7:17:9B:91:2F:F4:AC:39:02:DE:31:DA:DA:76:09:0E:78:98:AF:DF"
+      ]
+    }
+  }
+]

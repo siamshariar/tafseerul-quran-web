@@ -1,0 +1,153 @@
+.about-page-ctn {
+	padding: 2rem 0 4rem 0;
+}
+
+.about-top {
+	margin-bottom: 2rem;
+}
+
+.about-top h1 {
+	font-family: Kalpurush;
+	font-weight: bold;
+	line-height: 1.33;
+	display: block;
+	color: #2d3748;
+	text-decoration: none;
+	margin-bottom: 1rem;
+	//font-size: 2rem;
+	font-size: 1.5rem;
+	word-spacing: -0.25rem;
+}
+
+.about-top p {
+	display: block;
+	text-decoration: none;
+	margin-bottom: 1rem;
+	font-size: 1.2rem;
+	font-weight: normal;
+	color: #718096;
+}
+
+.about-banner {
+	position: relative;
+	border-radius: 0.5rem;
+	overflow: hidden;
+	margin-bottom: 4rem;
+	padding-top: 52%;
+}
+
+.about-banner img {
+	position: absolute;
+	top: 0;
+	left: 0;
+	height: 100%;
+	width: 100%;
+	object-fit: cover;
+	object-position: center center;
+}
+
+.about-banner a {
+	position: absolute;
+	bottom: 2rem;
+	right: 2rem;
+}
+
+.about-title {
+	margin-bottom: 1rem;
+	font-size: 1.2rem;
+	margin-top: 2rem;
+}
+
+.about-left {
+	margin-bottom: 2rem;
+}
+
+.about-right {
+	padding-left: 2rem;
+	color: #718096;
+}
+
+.about-card {
+	box-shadow: var(--bs11);
+	padding: 2rem;
+	margin-bottom: 4rem;
+	color: #718096;
+	border-radius: 1rem;
+	background-color: #fff;
+	font-size: 1.15rem;
+}
+
+.about-text {
+	display: block;
+}
+
+.about-text p {
+	margin-bottom: 1rem;
+	color: #4a5568;
+	font-size: 1.15rem;
+}
+.about-text li {
+	color: #4a5568;
+	font-size: 1.15rem;
+}
+// =============== new ========================
+.about-page-ctn .row,
+.about-page-ctn .about-left {
+	margin-bottom: 0;
+}
+.blog-detail.follow {
+	padding: 0 0.75rem;
+}
+.about-detail-follow-title {
+	line-height: 1.33;
+	font-weight: 700;
+	display: block;
+	font-size: 20px;
+	color: #2d3748;
+	text-decoration: none;
+	margin-bottom: 16px;
+	margin-top: 64px;
+	overflow: hidden;
+}
+.about-detail-follow {
+	display: flex;
+	flex-wrap: wrap;
+}
+.about-detail-follow p {
+	line-height: 30px;
+	margin-bottom: 0;
+	margin-right: 16px;
+	font-size: 16px;
+}
+.blog-detail p a {
+	color: #369fae;
+	text-decoration: none;
+	user-select: none;
+}
+.about-detail-follow p a i {
+	margin-right: 5px;
+}
+.about-detail-follow p a span {
+	color: #2d3748;
+	transition: color 0.25s ease-in;
+}
+.about-detail-follow p a:hover span {
+	color: #f89520;
+}
+// ============================================
+// responsive
+@media only screen and (max-width: 992px) {
+	.about-left {
+		margin-bottom: 2rem;
+	}
+
+	.about-right {
+		padding-left: 0;
+	}
+}
+
+@media only screen and (max-width: 768px) {
+	.about-page-ctn {
+		padding: 1rem 0 0rem;
+	}
+}
