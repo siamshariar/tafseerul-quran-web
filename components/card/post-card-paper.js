@@ -15,7 +15,7 @@ export default function PostCardPaper({
 				{/*<Link href={catURL}>*/}
 				{/*	<a className="cat-r">{catText}</a>*/}
 				{/*</Link>*/}
-				<Link href={`/research-papers/${postSlug}`}>
+				<Link href={`/research-papers/${postSlug}`} legacyBehavior>
 					<a className="heading-r">{postTitle}</a>
 				</Link>
 				{/*<span className="date-r">{postDate}</span>*/}

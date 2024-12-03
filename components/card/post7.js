@@ -12,7 +12,7 @@ export default function PostCard({
   return (
     <div className="card card-r pc-4">
       <div className="card-image">
-        <Link href={`/tafseer/${postSlug}`}>
+        <Link href={`/tafseer/${postSlug}`} legacyBehavior>
           <a className="image-r">
             <Image
               src={imageSrc}
@@ -26,7 +26,7 @@ export default function PostCard({
         </Link>
 
         <div className="card-content">
-          <Link href={`/tafseer/${postSlug}`}>
+          <Link href={`/tafseer/${postSlug}`} legacyBehavior>
             <a className="heading-r">{postTitle}</a>
           </Link>
 

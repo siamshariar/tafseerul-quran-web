@@ -40,7 +40,7 @@ export default function HomeOrganization({ organizations }) {
 					<div className="box">
 						<h1 className="title-r">
 							<span>অর্গানাইজেশনস</span>
-							<Link href="/organizations/"><a>আরও দেখুন</a></Link>
+							<Link href="/organizations/" legacyBehavior><a>আরও দেখুন</a></Link>
 						</h1>
 
 						<div className="row row-r">

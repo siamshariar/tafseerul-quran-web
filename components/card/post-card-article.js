@@ -12,7 +12,7 @@ export default function PostCardArticle({
 						<span className="heading-r a">{postTitle}</span>
 					</Link>
 				) : (
-					<Link href={`/articles/${postSlug}`}>
+					<Link href={`/articles/${postSlug}`} legacyBehavior>
 						<a className="heading-r">{postTitle}</a>
 					</Link>
 				)}

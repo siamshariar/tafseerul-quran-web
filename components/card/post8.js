@@ -14,7 +14,7 @@ export default function PostCard({
   return (
     <div className="card card-r pc-2 pc-2-2">
       <div className="card-image">
-        <Link href={`/tafseer/${postSlug}`}>
+        <Link href={`/tafseer/${postSlug}`} legacyBehavior>
           <a className="image-r">
             <Image
               src={imageSrc}
@@ -29,11 +29,11 @@ export default function PostCard({
       </div>
 
       <div className="card-content">
-        <Link href={catURL}>
+        <Link href={catURL} legacyBehavior>
           <a className="cat-r">{catText}</a>
         </Link>
 
-        <Link href={`/tafseer/${postSlug}`}>
+        <Link href={`/tafseer/${postSlug}`} legacyBehavior>
           <a className="heading-r">{postTitle}</a>
         </Link>
         <span className="date-r">{postDate}</span>

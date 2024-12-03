@@ -16,7 +16,7 @@ export default function HomeBooks({ books, isSmScr, isTab }) {
 								<span className="a see-more">আরও দেখুন</span>
 							</Link>
 						) : (
-							<Link href="/books">
+							<Link href="/books" legacyBehavior>
 								<a className="see-more">আরও দেখুন</a>
 							</Link>
 						)}

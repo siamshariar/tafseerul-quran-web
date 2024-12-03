@@ -15,7 +15,7 @@ export default function PostCardTafseer({
 	return (
 		<div className="card card-r pc-2">
 			<div className="card-image">
-				<Link href={`/tafseer/${postSlug}`}>
+				<Link href={`/tafseer/${postSlug}`} legacyBehavior>
 					<a className="image-r">
 						<Image
 							src={server + imageSrc}
@@ -30,11 +30,11 @@ export default function PostCardTafseer({
 			</div>
 
 			<div className="card-content">
-				<Link href={catURL}>
+				<Link href={catURL} legacyBehavior>
 					<a className="cat-r">{catText}</a>
 				</Link>
 
-				<Link href={`/tafseer/${postSlug}`}>
+				<Link href={`/tafseer/${postSlug}`} legacyBehavior>
 					<a className="heading-r">
 						{postTitle}
 					</a>

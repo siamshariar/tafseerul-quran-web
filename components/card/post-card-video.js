@@ -11,7 +11,7 @@ export default function PostCardVideo({ lecture, statistics }) {
 	return (
 		<div className="card card-r pc-0">
 			<div className="card-image">
-				<Link href={`/lectures?v=${id}`}>
+				<Link href={`/lectures?v=${id}`} legacyBehavior>
 					<a className="image-r">
 						<img src={image} alt="" />
 					</a>
@@ -19,7 +19,7 @@ export default function PostCardVideo({ lecture, statistics }) {
 			</div>
 
 			<div className="card-content">
-				<Link href={`/lectures?v=${id}`}>
+				<Link href={`/lectures?v=${id}`} legacyBehavior>
 					<a className="heading-r">{title}</a>
 				</Link>
 

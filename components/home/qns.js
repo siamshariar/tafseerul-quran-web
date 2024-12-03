@@ -49,7 +49,7 @@ export default function HomeQns({ qns, isSmScr, isTab }) {
 								<span className="a">আরও দেখুন</span>
 							</Link>
 						) : (
-							<Link href="/questions/all">
+							<Link href="/questions/all" legacyBehavior>
 								<a>আরও দেখুন</a>
 							</Link>
 						)}

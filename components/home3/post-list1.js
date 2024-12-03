@@ -28,7 +28,7 @@ export default function HomePostList({ blogs }) {
 
                 <div className="h3-cat-wrap">
                   <div className="h3-cat-card">
-                    <Link href={`/lectures/${youtube.uploadPlaylistID}`}>
+                    <Link href={`/lectures/${youtube.uploadPlaylistID}`} legacyBehavior>
                       <a className="card card-r">
                         <i className="fas fa-photo-video"></i>
                         <span>লেকচার</span>
@@ -37,7 +37,7 @@ export default function HomePostList({ blogs }) {
                   </div>
 
                   <div className="h3-cat-card">
-                    <Link href="/books/">
+                    <Link href="/books/" legacyBehavior>
                       <a className="card card-r">
                         <i className="fas fa-book"></i>
                         <span>বই সমূহ</span>
@@ -46,7 +46,7 @@ export default function HomePostList({ blogs }) {
                   </div>
 
                   <div className="h3-cat-card">
-                    <Link href="/research-papers/">
+                    <Link href="/research-papers/" legacyBehavior>
                       <a className="card card-r">
                         <i className="far fa-file-alt"></i>
                         <span>রিসার্স পেপারস</span>

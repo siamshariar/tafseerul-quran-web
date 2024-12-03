@@ -24,21 +24,21 @@ export default function HomePostList({ blogs }) {
             <div className="col col-r s12 l3">
               <div className="opt_home_blog_right">
                 <div className="opt_home_blog_related">
-                  <Link href="/">
+                  <Link href="/" legacyBehavior>
                     <a>পিতা-মাতার অন্যায় আচরণে সন্তানের করণীয়</a>
                   </Link>
                   <span className="date-r">জানুয়ারি ৪, ২০২১</span>
                 </div>
 
                 <div className="opt_home_blog_related">
-                  <Link href="/">
+                  <Link href="/" legacyBehavior>
                     <a>পিতা-মাতার অন্যায় আচরণে সন্তানের করণীয়</a>
                   </Link>
                   <span className="date-r">জানুয়ারি ৪, ২০২১</span>
                 </div>
 
                 <div className="opt_home_blog_related">
-                  <Link href="/">
+                  <Link href="/" legacyBehavior>
                     <a>পিতা-মাতার অন্যায় আচরণে সন্তানের করণীয়</a>
                   </Link>
                   <span className="date-r">জানুয়ারি ৪, ২০২১</span>

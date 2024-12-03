@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { date, formatNumber } from "../../lib/format";
 
-export default function HomeRecentVideoCard({ isTab, baseUrl, item }) {
+export default function HomeRecentVideoCard({ isTab, baseUrl, onClick, item }) {
 	const id = item.id;
 	const image = item.image;
 	const title = item.title;
@@ -14,36 +14,26 @@ export default function HomeRecentVideoCard({ isTab, baseUrl, item }) {
 			<div className="card-image">
 				{/*TODO: Consider prefetch*/}
 				{isTab ? (
-					<Link
-						href={
-							baseUrl
-								? `${baseUrl}/${id}`
-								: `/lectures/watch/${youtube.uploadPlaylistID}/${id}`
-						}
-						passHref>
-						<div className="image-r a">
-							<Image
-								src={
-									image
-										? `https://i.ytimg.com/vi/${id}/mqdefault.jpg`
-										: `${server}/img/post/youtube-default.jpg`
-								}
-								alt=""
-								layout="fill"
-								objectFit="cover"
-								objectPosition="center center"
-								loading="eager"
-								unoptimized
-							/>
-						</div>
-					</Link>
+					<div onClick={() => onClick(item)}>
+					<div className="image-r">
+						<Image
+							src={
+								image
+									? `https://i.ytimg.com/vi/${id}/mqdefault.jpg`
+									: `${server}/img/post/youtube-default.jpg`
+							}
+							alt=""
+							layout="fill"
+							objectFit="cover"
+							objectPosition="center center"
+							loading="eager"
+							unoptimized
+						/>
+					</div>
+				</div>
+				
 				) : (
-					<Link
-						href={
-							baseUrl
-								? `${baseUrl}/${id}`
-								: `/lectures/watch/${youtube.uploadPlaylistID}/${id}`
-						}>
+					<div onClick={() => onClick(id, title)}>
 						<a className="image-r">
 							<Image
 								src={
@@ -63,30 +53,21 @@ export default function HomeRecentVideoCard({ isTab, baseUrl, item }) {
 								<span className="date-r">{publishedAt}</span>
 							</div> */}
 						</a>
-					</Link>
+					</div>
 				)}
 			</div>
 
 			<div className="card-content">
 				{isTab ? (
-					<Link
-						href={
-							baseUrl
-								? `${baseUrl}/${id}`
-								: `/lectures/watch/${youtube.uploadPlaylistID}/${id}`
-						}
-						passHref>
+					<div
+					onClick={() => onClick(id, title)}>
 						<span className="heading-r a">{title}</span>
-					</Link>
+					</div>
 				) : (
-					<Link
-						href={
-							baseUrl
-								? `${baseUrl}/${id}`
-								: `/lectures/watch/${youtube.uploadPlaylistID}/${id}`
-						}>
+					<div
+					onClick={() => onClick(id, title)}>
 						<a className="heading-r">{title}</a>
-					</Link>
+					</div>
 				)}
 
 				<div className="data-line">

@@ -8,7 +8,7 @@ export default function HomePapers({ papers }) {
 				<div className="box">
 					<h1 className="title-r">
 						<span>রিসার্চ পেপারস</span>
-						<Link href="/research-papers/"><a>আরও দেখুন</a></Link>
+						<Link href="/research-papers/" legacyBehavior><a>আরও দেখুন</a></Link>
 					</h1>
 					<div className="row row-r">
 					{

@@ -5,7 +5,22 @@ import KeyboardArrowLeftIcon from "@mui/icons-material/KeyboardArrowLeft";
 import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
 import Link from "next/link";
 import { youtube, constants } from "../../lib/config";
+import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
+import VideoModal from "../modal/VideoModal";
+
+export const generateVParam = (videoID, title) => {
+    const formattedTitle = (title || "").split(" ").join("=$");
+    return `${videoID}=$$=${formattedTitle}`;
+};
+  
+  
+  const parseVParam = (slug) => {
+	const [videoID, title] = slug.split("=$$=");
+	const videoTitle = title.split("=$").join(" ");
+	return { videoID, videoTitle };
+  };
+
 
 export default function BannerSlider({ first100Videos, isSmScr, isTab }) {
 	const settings = {
@@ -64,6 +79,53 @@ export default function BannerSlider({ first100Videos, isSmScr, isTab }) {
 			// },
 		],
 	};
+
+	const [selectedVideo, setSelectedVideo] = useState(null);
+	const [modalTitle, setModalTitle] = useState(""); 
+
+	useEffect(() => {
+		const params = new URLSearchParams(window.location.search);
+		const v = params.get("v");
+	
+		if (v) {
+		  const { videoID, videoTitle } = parseVParam(v);
+		  setModalTitle(videoTitle);
+		  openModal({ id: videoID, title: videoTitle });
+		}
+	  }, []);
+
+
+	  const openModal = (item) => {
+		const id = item?.snippet?.resourceId?.videoId || item?.id;
+		const title = item?.snippet?.title || item?.title || "Untitled";
+		const description = item?.snippet?.description || item?.description || "No description available";
+	
+		if (!id) {
+			console.error("Invalid item structure, missing video ID:", item);
+			return;
+		}
+	
+		setSelectedVideo({ id, title, description });
+		setModalTitle(title);
+	
+		const urlParams = new URLSearchParams(window.location.search);
+		urlParams.set("v", generateVParam(id, title));
+		const updatedUrl = `/lectures${window.location.pathname}?${urlParams.toString()}`;
+		window.history.replaceState(null, "", updatedUrl);
+	};
+	
+	  const closeModal = () => {
+		setSelectedVideo(null);
+		setModalTitle("");
+	
+		const urlParams = new URLSearchParams(window.location.search);
+		urlParams.delete("v");
+		const updatedUrl = `${window.location.pathname.replace('/lectures', '')}${
+			urlParams.toString() ? `?${urlParams.toString()}` : ''
+		  }`;
+		window.history.replaceState(null, "", updatedUrl);
+	  };
+
 
 	return (
 		<section className="h-sec h-recent h-banner">
@@ -165,6 +227,8 @@ export default function BannerSlider({ first100Videos, isSmScr, isTab }) {
 															<PostCardRecent
 																snippet={item.snippet}
 																isTab={isTab}
+																item={item}
+																onClick={() => openModal(item)}
 															/>
 														</div>
 													);
@@ -224,6 +288,15 @@ export default function BannerSlider({ first100Videos, isSmScr, isTab }) {
 					</div>
 				</div>
 			</div>
+			{selectedVideo && (
+				<VideoModal
+				isOpen={!!selectedVideo}
+				onClose={closeModal}
+				videoId={selectedVideo.id}
+				title={modalTitle}
+				description={selectedVideo.description}
+				/>
+			)}
 		</section>
 	);
 }

@@ -33,7 +33,7 @@ export default function BookCard({
 						</div>
 					</Link>
 				) : (
-					<Link href={`/books/${bookSlug}`}>
+					<Link href={`/books/${bookSlug}`} legacyBehavior>
 						<a>
 							<Image
 								src={imageSrc}
@@ -58,7 +58,7 @@ export default function BookCard({
 						<span className="books-name a">{bookName}</span>
 					</Link>
 				) : (
-					<Link href={`/books/${bookSlug}`}>
+					<Link href={`/books/${bookSlug}`} legacyBehavior>
 						<a className="books-name">{bookName}</a>
 					</Link>
 				)}

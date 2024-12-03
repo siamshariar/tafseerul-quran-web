@@ -279,7 +279,7 @@ export default function Header({
 								<div className="d-flex align-center">
 									<ul className="header-top__links right">
 										<li>
-											<Link href="/contact">
+											<Link href="/contact" legacyBehavior>
 												<a
 													className={
 														router.pathname === "/contact" ? "active" : null
@@ -289,7 +289,7 @@ export default function Header({
 											</Link>
 										</li>
 										<li>
-											<Link href="/about">
+											<Link href="/about" legacyBehavior>
 												<a
 													className={
 														router.pathname === "/about" ? "active" : null
@@ -325,7 +325,7 @@ export default function Header({
 						<div className="page-width">
 							<div className="box">
 								<div className="header-ctn">
-									<Link href="/">
+									<Link href="/" legacyBehavior>
 										<a className="header-logo">
 											<Image
 												src="/img/Tafseerul-Quran-Logo.png"
@@ -342,7 +342,7 @@ export default function Header({
 
 									<ul className="main-menu">
 										<li>
-											<Link href={`/lectures/${youtube.uploadPlaylistID}`}>
+											<Link href={`/lectures/${youtube.uploadPlaylistID}`} legacyBehavior>
 												<a
 													className={
 														router.query.pid == youtube.uploadPlaylistID
@@ -355,7 +355,7 @@ export default function Header({
 										</li>
 										<li>
 											<Link
-												href={`/lectures/PLrIXHGCtjCauqeGssSUB_fqAPTatIbds6`}>
+												href={`/lectures/PLrIXHGCtjCauqeGssSUB_fqAPTatIbds6`} legacyBehavior>
 												<a
 													className={
 														router.query.pid ==
@@ -387,7 +387,7 @@ export default function Header({
 																{listArr.map((playlist, i) => (
 																	<li key={playlist.id + i}>
 																		<Link
-																			href={`/lectures/tafseer/${playlist.id}`}>
+																			href={`/lectures/tafseer/${playlist.id}`} legacyBehavior>
 																			<a
 																				className={
 																					router.query.pid === playlist.id
@@ -405,7 +405,7 @@ export default function Header({
 											</div>
 										</li>
 										<li>
-											<Link href="/lectures/PLrIXHGCtjCautR06S-tWXRS_EuwaXMH_o">
+											<Link href="/lectures/PLrIXHGCtjCautR06S-tWXRS_EuwaXMH_o" legacyBehavior>
 												<a
 													className={
 														router.query.pid ==
@@ -418,7 +418,7 @@ export default function Header({
 											</Link>
 										</li>
 										<li>
-											<Link href="/lectures/PLrIXHGCtjCaveTTZNZE96-yJFu-PHh_H-">
+											<Link href="/lectures/PLrIXHGCtjCaveTTZNZE96-yJFu-PHh_H-" legacyBehavior>
 												<a
 													className={
 														router.query.pid ==
@@ -450,7 +450,7 @@ export default function Header({
 																{listArr.map((playlist, i) => (
 																	<li key={playlist.id + i}>
 																		<Link
-																			href={`/lectures/short-video/${playlist.id}`}>
+																			href={`/lectures/short-video/${playlist.id}`} legacyBehavior>
 																			<a
 																				className={
 																					router.query.pid === playlist.id
@@ -468,7 +468,7 @@ export default function Header({
 											</div>
 										</li>
 										<li>
-											<Link href="/lectures/PLrIXHGCtjCaseJSusnpnI585eTwP1vGAv">
+											<Link href="/lectures/PLrIXHGCtjCaseJSusnpnI585eTwP1vGAv" legacyBehavior>
 												<a
 													className={
 														router.query.pid ==
@@ -500,7 +500,7 @@ export default function Header({
 																{listArr.map((playlist, i) => (
 																	<li key={playlist.id + i}>
 																		<Link
-																			href={`/lectures/discussion/${playlist.id}`}>
+																			href={`/lectures/discussion/${playlist.id}`} legacyBehavior>
 																			<a
 																				className={
 																					router.query.pid === playlist.id
@@ -518,7 +518,7 @@ export default function Header({
 											</div>
 										</li>
 										<li>
-											<Link href="/lectures/PLrIXHGCtjCatLBTqySuniUVXkAsMB97iO">
+											<Link href="/lectures/PLrIXHGCtjCatLBTqySuniUVXkAsMB97iO" legacyBehavior>
 												<a
 													className={
 														router.query.pid ==
@@ -531,7 +531,7 @@ export default function Header({
 											</Link>
 										</li>
 										<li>
-											<Link href="/books">
+											<Link href="/books" legacyBehavior>
 												<a
 													className={
 														router.asPath.startsWith("/books") ? "active" : null
@@ -559,7 +559,7 @@ export default function Header({
 															scholarsPlaylists.map((playlist, i) => (
 																<li key={playlist.id + i}>
 																	<Link
-																		href={`/lectures/scholar/${playlist.id}`}>
+																		href={`/lectures/scholar/${playlist.id}`} legacyBehavior>
 																		<a
 																			className={
 																				router.query.pid === playlist.id

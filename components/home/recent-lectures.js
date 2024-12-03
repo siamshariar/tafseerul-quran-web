@@ -4,8 +4,21 @@
 // import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
 import Link from "next/link";
 import { youtube } from "../../lib/config";
-import { useState } from "react";
 import HomeRecentVideoCard from "../card/home-card-video";
+import { useState, useEffect, useRef } from "react";
+import VideoModal from "../modal/VideoModal";
+
+export const generateVParam = (videoID, title) => {
+    const formattedTitle = (title || "").split(" ").join("=$");
+    return `${videoID}=$$=${formattedTitle}`;
+};
+  
+  
+  const parseVParam = (slug) => {
+	const [videoID, title] = slug.split("=$$=");
+	const videoTitle = title.split("=$").join(" ");
+	return { videoID, videoTitle };
+  };
 
 export default function HomeRecentLectures({
 	tag,
@@ -47,6 +60,52 @@ export default function HomeRecentLectures({
 		}
 	});
 
+	const [selectedVideo, setSelectedVideo] = useState(null);
+	const [modalTitle, setModalTitle] = useState(""); 
+
+	useEffect(() => {
+		const params = new URLSearchParams(window.location.search);
+		const v = params.get("v");
+	
+		if (v) {
+		  const { videoID, videoTitle } = parseVParam(v);
+		  setModalTitle(videoTitle);
+		  openModal({ id: videoID, title: videoTitle });
+		}
+	  }, []);
+
+
+	  const openModal = (item) => {
+		const id = item?.snippet?.resourceId?.videoId || item?.id;
+		const title = item?.snippet?.title || item?.title || "Untitled";
+		const description = item?.snippet?.description || item?.description || "No description available";
+	
+		if (!id) {
+			console.error("Invalid item structure, missing video ID:", item);
+			return;
+		}
+	
+		setSelectedVideo({ id, title, description });
+		setModalTitle(title);
+	
+		const urlParams = new URLSearchParams(window.location.search);
+		urlParams.set("v", generateVParam(id, title));
+		const updatedUrl = `/lectures${window.location.pathname}?${urlParams.toString()}`;
+		window.history.replaceState(null, "", updatedUrl);
+	};
+	
+	  const closeModal = () => {
+		setSelectedVideo(null);
+		setModalTitle("");
+	
+		const urlParams = new URLSearchParams(window.location.search);
+		urlParams.delete("v");
+		const updatedUrl = `${window.location.pathname.replace('/lectures', '')}${
+			urlParams.toString() ? `?${urlParams.toString()}` : ''
+		  }`;
+		window.history.replaceState(null, "", updatedUrl);
+	  };
+
 	return (
 		<>
 			{videoList.length > 0 && (
@@ -63,7 +122,7 @@ export default function HomeRecentLectures({
 										<span className="a see-more">আরও দেখুন</span>
 									</Link>
 								) : (
-									<Link href={link}>
+									<Link href={link} legacyBehavior>
 										<a className="see-more">আরও দেখুন</a>
 									</Link>
 								)}
@@ -77,10 +136,11 @@ export default function HomeRecentLectures({
 											<div
 												className="col col-r s12 m6 xl3 hoverable-card"
 												key={item.id + i}>
-												<HomeRecentVideoCard isTab={isTab} item={item} />
+												<HomeRecentVideoCard isTab={isTab} item={item} onClick={() => openModal(item)}/>
 											</div>
 										);
 								})}
+								
 							</div>
 							{/* ) : ( */}
 							{/* <div className="recent-slider-outer">
@@ -104,6 +164,15 @@ export default function HomeRecentLectures({
 							{/* )} */}
 						</div>
 					</div>
+					{selectedVideo && (
+						<VideoModal
+						isOpen={!!selectedVideo}
+						onClose={closeModal}
+						videoId={selectedVideo.id}
+						title={modalTitle}
+						description={selectedVideo.description}
+						/>
+					)}
 				</section>
 			)}
 		</>

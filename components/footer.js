@@ -9,7 +9,7 @@ export default function Footer() {
 				<div className="page-width">
 					<div className="box">
 						<div className="foot-col-1">
-							<Link href="/">
+							<Link href="/" legacyBehavior>
 								<a className="footer-logo">
 									<Image
 										src="/img/Tafseerul-Quran-Logo.png"

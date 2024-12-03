@@ -9,10 +9,10 @@ export default function HomeFeatured() {
           <div className="card-r opt_home_featured_card">
             <div className="opt_home_featured_wrap">
               <div className="opt_home_featured_left">
-                <Link href="/">
+                <Link href="/" legacyBehavior>
                   <a className="cat-r">কুরআন</a>
                 </Link>
-                <Link href="/">
+                <Link href="/" legacyBehavior>
                   <a className="title">
                     পিতা-মাতার অন্যায় আচরণে সন্তানের করণীয়
                   </a>

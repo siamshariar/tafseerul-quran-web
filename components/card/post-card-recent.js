@@ -3,13 +3,16 @@ import { date as dateFormat } from "../../lib/format";
 import Link from "next/link";
 import Image from "next/image";
 
-export default function PostCardRecent({ snippet, isTab, smallCard } = {}) {
+export default function PostCardRecent({ snippet, isTab, item, onClick, smallCard } = {}) {
 	// console.log(thumbnails);
+	const id = item.id;
+
+
 	return (
 		<div className="recent-item">
 			{isTab ? (
-				<Link
-					href={`/lectures/watch/${youtube.uploadPlaylistID}/${snippet.resourceId.videoId}`}
+				<div
+					onClick={() => onClick(item)}
 					passHref>
 					<div className="recent-ctn">
 						{/* <img src={image} alt="" /> */}
@@ -34,10 +37,9 @@ export default function PostCardRecent({ snippet, isTab, smallCard } = {}) {
 							<span className="date-r">{dateFormat(snippet.date)}</span>
 						</div>
 					</div>
-				</Link>
+				</div>
 			) : (
-				<Link
-					href={`/lectures/watch/${youtube.uploadPlaylistID}/${snippet.resourceId.videoId}}`}>
+				<div onClick={() => onClick(item)}>
 					<div className="recent-ctn">
 						{/* <img src={image} alt="" /> */}
 						<Image
@@ -61,7 +63,7 @@ export default function PostCardRecent({ snippet, isTab, smallCard } = {}) {
 							<span className="date-r">{dateFormat(snippet.publishedAt)}</span>
 						</div>
 					</div>
-				</Link>
+				</div>
 			)}
 		</div>
 	);

@@ -8,7 +8,7 @@ export default function HomeCategory() {
         <div className="box">
           <div className="opt_home_cat_wrap">
             <div className="opt_home_cat_item">
-              <Link href={`/lectures/${youtube.uploadPlaylistID}`}>
+              <Link href={`/lectures/${youtube.uploadPlaylistID}`} legacyBehavior>
                 <a className="card card-r">
                   <i className="fas fa-photo-video"></i>
                   <span>লেকচার</span>
@@ -17,7 +17,7 @@ export default function HomeCategory() {
             </div>
 
             <div className="opt_home_cat_item">
-              <Link href="/books/">
+              <Link href="/books/" legacyBehavior>
                 <a className="card card-r">
                   <i className="fas fa-book"></i>
                   <span>বই সমূহ</span>
@@ -26,7 +26,7 @@ export default function HomeCategory() {
             </div>
 
             <div className="opt_home_cat_item">
-              <Link href="/research-papers/">
+              <Link href="/research-papers/" legacyBehavior>
                 <a className="card card-r">
                   <i className="far fa-file-alt"></i>
                   <span>রিসার্স পেপারস</span>
@@ -35,7 +35,7 @@ export default function HomeCategory() {
             </div>
 
             <div className="opt_home_cat_item">
-              <Link href="/articles/">
+              <Link href="/articles/" legacyBehavior>
                 <a className="card card-r">
                   <i className="fas fa-list-ul"></i>
                   <span>আর্টিকেলস</span>

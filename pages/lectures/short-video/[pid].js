@@ -14,7 +14,8 @@ import PostCardVideo2 from "../../../components/card/post-card-video2";
 import Loader from "../../../components/loader";
 import fetcher from "../../../lib/lecturesFetcher";
 import useOnScreen from "../../../hooks/useOnScreen";
-import { useSWRInfinite } from "swr";
+import useSWRInfinite from 'swr/infinite';
+import VideoModal from "../../../components/modal/VideoModal3";
 import Link from "next/link";
 // import ListIcon from "@mui/icons-material/List";
 // import SortIcon from "@mui/icons-material/Sort";
@@ -32,6 +33,12 @@ const getKey = (pageIndex, previousPageData, playlistId) => {
 };
 
 LectureList.title = "লেকচার সমগ্র";
+
+export const generateVParam = (videoID, title) => {
+    const formattedTitle = (title || "").split(" ").join("=$");
+    return `${videoID}=$$=${formattedTitle}`;
+};
+  
 
 export default function LectureList({
 	initialVideos,
@@ -59,12 +66,13 @@ export default function LectureList({
 
 	const datas = data ? [].concat(...data) : [];
 	const isLoadingInitialData = !data && !error;
+	const [modalTitle, setModalTitle] = useState(""); 
+	const [selectedVideo, setSelectedVideo] = useState(null);
 	const isLoadingMore =
 		isLoadingInitialData ||
 		(size > 0 && data && typeof data[size - 1] === "undefined");
 	// const isEmpty = data?.[0]?.length === 0
-	const numberOfPages =
-		data?.[0]?.length !== 0 ? data[0].videoLists.numberOfPages : 0;
+	const numberOfPages = data?.[0]?.videoLists ? data[0].videoLists.numberOfPages : 0;
 	const isReachingEnd = size === numberOfPages;
 	const isRefreshing = isValidating && data && data.length === size;
 
@@ -73,6 +81,68 @@ export default function LectureList({
 			setSize(size + 1);
 		}
 	}, [isVisible, isRefreshing]);
+
+	const parseVParam = (slug) => {
+		const [videoID, title] = slug.split("=$$=");
+		const videoTitle = title.split("=$").join(" ");
+		return { videoID, videoTitle };
+	  };
+
+	useEffect(() => {
+		const params = new URLSearchParams(window.location.search);
+		const v = params.get("v");
+	
+		if (v) {
+		  const { videoID, videoTitle } = parseVParam(v);
+		  setModalTitle(videoTitle);
+		  openModal({ id: videoID, title: videoTitle });
+		}
+	  }, []);
+
+
+	  const openModal = (item) => {
+		const id = item?.snippet?.resourceId?.videoId || item?.id;
+		const title = item?.snippet?.title || item?.title || "Untitled";
+		const description = item?.snippet?.description || item?.description || "No description available";
+		
+		const playlistId = initPlaylistId; 
+
+		if (!id) {
+			console.error("Invalid item structure, missing video ID:", item);
+			return;
+		}
+	
+		setSelectedVideo({ id, title, description, playlistId });
+		setModalTitle(title);
+	
+		const urlParams = new URLSearchParams(window.location.search);
+		urlParams.set("v", generateVParam(id, title));
+		const updatedUrl = `${window.location.pathname}?${urlParams.toString()}`;
+		window.history.replaceState(null, "", updatedUrl);
+	};
+	
+	  const closeModal = () => {
+		setSelectedVideo(null);
+		setModalTitle("");
+	
+		const urlParams = new URLSearchParams(window.location.search);
+		urlParams.delete("v");
+		const updatedUrl = `${window.location.pathname}${urlParams.toString() ? `?${urlParams.toString()}` : ""}`;
+		window.history.replaceState(null, "", updatedUrl);
+	  };
+
+	  useEffect(() => {
+		const handler = (e) => {
+		  if (catRef.current != null && !catRef.current.contains(e.target)) {
+			setCatOpen(false);
+		  }
+		};
+		
+		document.body.addEventListener("mousedown", handler);
+	
+		return () => document.body.removeEventListener("mousedown", handler);
+	  }, [isVisible, isReachingEnd, isLoadingMore, size]);
+
 
 	return (
 		<>
@@ -107,8 +177,9 @@ export default function LectureList({
 													<div className="col col-r s12 m6 xl3" key={item.id}>
 														<PostCardVideo2
 															isTab={isTab}
-															baseUrl={`/lectures/short-video/watch/${initPlaylistId}`}
+															baseUrl={`/lectures/watch/${initPlaylistId}`}
 															item={item.snippet}
+															onClick={() => openModal(item)}
 														/>
 													</div>
 												);
@@ -118,6 +189,16 @@ export default function LectureList({
 							</div>
 						</div>
 					</div>
+					{selectedVideo && (
+						<VideoModal
+						isOpen={!!selectedVideo}
+						onClose={closeModal}
+						videoId={selectedVideo.id}
+						title={modalTitle}
+						description={selectedVideo.description}
+						playlistId={selectedVideo.playlistId}
+					/>
+				)}
 				</section>
 
 				<div ref={ref}>

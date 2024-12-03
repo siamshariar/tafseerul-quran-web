@@ -56,7 +56,7 @@ export default function Header({ playlists }) {
         <div className="page-width">
           <div className="box">
             <div className="header-ctn">
-              <Link href="/">
+              <Link href="/" legacyBehavior>
                 <a className="header-logo">
                   <Image
                     src="/img/dr-saifullah-logo.png"
@@ -72,7 +72,7 @@ export default function Header({ playlists }) {
 
               <ul className="main-menu">
                 <li>
-                  <Link href={`/lectures/${youtube.uploadPlaylistID}`}>
+                  <Link href={`/lectures/${youtube.uploadPlaylistID}`} legacyBehavior>
                     <a>
                       <span className="main-menu-icon">
                         <TvIcon />
@@ -90,7 +90,7 @@ export default function Header({ playlists }) {
                         {firstList &&
                           firstList.map((playlist) => (
                             <li key={playlist.id}>
-                              <Link href={`/lectures/${playlist.id}`}>
+                              <Link href={`/lectures/${playlist.id}`} legacyBehavior>
                                 <a>{playlist.title}</a>
                               </Link>
                             </li>
@@ -101,7 +101,7 @@ export default function Header({ playlists }) {
                         {secondList &&
                           secondList.map((playlist) => (
                             <li key={playlist.id}>
-                              <Link href={`/lectures/${playlist.id}`}>
+                              <Link href={`/lectures/${playlist.id}`} legacyBehavior>
                                 <a>{playlist.title}</a>
                               </Link>
                             </li>
@@ -112,7 +112,7 @@ export default function Header({ playlists }) {
                         {thirdList &&
                           thirdList.map((playlist) => (
                             <li key={playlist.id}>
-                              <Link href={`/lectures/${playlist.id}`}>
+                              <Link href={`/lectures/${playlist.id}`} legacyBehavior>
                                 <a>{playlist.title}</a>
                               </Link>
                             </li>
@@ -123,7 +123,7 @@ export default function Header({ playlists }) {
                 </li>
 
                 <li>
-                  <Link href="/books/">
+                  <Link href="/books/" legacyBehavior>
                     <a>
                       <span className="main-menu-icon">
                         <BookIcon />
@@ -133,7 +133,7 @@ export default function Header({ playlists }) {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/research-papers/">
+                  <Link href="/research-papers/" legacyBehavior>
                     <a>
                       <span className="main-menu-icon">
                         <DescriptionIcon />
@@ -143,7 +143,7 @@ export default function Header({ playlists }) {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/articles/">
+                  <Link href="/articles/" legacyBehavior>
                     <a>
                       <span className="main-menu-icon">
                         <ArticleIcon />
@@ -153,7 +153,7 @@ export default function Header({ playlists }) {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/organizations/">
+                  <Link href="/organizations/" legacyBehavior>
                     <a>
                       <span className="main-menu-icon">
                         <CorporateFareIcon />
@@ -163,7 +163,7 @@ export default function Header({ playlists }) {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/about">
+                  <Link href="/about" legacyBehavior>
                     <a>
                       <span className="main-menu-icon">
                         <InfoIcon />
@@ -173,7 +173,7 @@ export default function Header({ playlists }) {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/contact">
+                  <Link href="/contact" legacyBehavior>
                     <a>
                       <span className="main-menu-icon">
                         <ContactIcon />

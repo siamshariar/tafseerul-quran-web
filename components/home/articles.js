@@ -48,7 +48,7 @@ export default function HomeArticles({ articles, isSmScr, isTab }) {
 								<span className="a">আরও দেখুন</span>
 							</Link>
 						) : (
-							<Link href="/articles/">
+							<Link href="/articles/" legacyBehavior>
 								<a>আরও দেখুন</a>
 							</Link>
 						)}

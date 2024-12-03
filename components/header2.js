@@ -79,18 +79,18 @@ export default function Header() {
                   </div>
                 </li>
                 <li>
-                  <Link href="/about">
+                  <Link href="/about" legacyBehavior>
                     <a>আমার সম্পর্কে</a>
                   </Link>
                 </li>
                 <li>
-                  <Link href="/contact">
+                  <Link href="/contact" legacyBehavior>
                     <a>যোগাযোগ</a>
                   </Link>
                 </li>
               </ul>
 
-              <Link href="/">
+              <Link href="/" legacyBehavior>
                 <a className="header-logo">
                   <Image
                     src="/img/dr-abu-bakr-zakaria-logo.png"

@@ -79,7 +79,7 @@ export default function HomeImageSlider({ images }) {
                   অনুগ্রহ করে নিচের ফর্ম আপনার আপনার আপনার
                   <div className="h3-cat-wrap">
                     <div className="h3-cat-card">
-                      <Link href={`/lectures/${youtube.uploadPlaylistID}`}>
+                      <Link href={`/lectures/${youtube.uploadPlaylistID}`} legacyBehavior>
                         <a className="card card-r">
                           <i className="fas fa-photo-video"></i>
                           <span>লেকচার</span>
@@ -88,7 +88,7 @@ export default function HomeImageSlider({ images }) {
                     </div>
 
                     <div className="h3-cat-card">
-                      <Link href="/books/">
+                      <Link href="/books/" legacyBehavior>
                         <a className="card card-r">
                           <i className="fas fa-book"></i>
                           <span>বই সমূহ</span>
@@ -97,7 +97,7 @@ export default function HomeImageSlider({ images }) {
                     </div>
 
                     <div className="h3-cat-card">
-                      <Link href="/articles/">
+                      <Link href="/articles/" legacyBehavior>
                         <a className="card card-r">
                           <i className="fas fa-book"></i>
                           <span>প্রবন্ধ সমূহ</span>
@@ -106,7 +106,7 @@ export default function HomeImageSlider({ images }) {
                     </div>
 
                     <div className="h3-cat-card">
-                      <Link href="/research-papers/">
+                      <Link href="/research-papers/" legacyBehavior>
                         <a className="card card-r">
                           <i className="far fa-file-alt"></i>
                           <span>রিসার্স পেপারস</span>

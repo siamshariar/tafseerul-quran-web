@@ -75,7 +75,7 @@ export default function HomeRecentLectures({ lectures, isSmScr, isTab }) {
 								<span className="a">আরও দেখুন</span>
 							</Link>
 						) : (
-							<Link href={`/lectures/${youtube.uploadPlaylistID}`}>
+							<Link href={`/lectures/${youtube.uploadPlaylistID}`} legacyBehavior>
 								<a>আরও দেখুন</a>
 							</Link>
 						)}

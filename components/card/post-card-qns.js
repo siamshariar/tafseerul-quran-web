@@ -9,7 +9,7 @@ export default function PostCardQns({ qn, isTab }) {
 						<span className="heading-r a">{qn.qus}</span>
 					</Link>
 				) : (
-					<Link href={`/questions/ans/${qn.id}`}>
+					<Link href={`/questions/ans/${qn.id}`} legacyBehavior>
 						<a className="heading-r">{qn.qus}</a>
 						{/* <a className="paragraph-r">{qn.qus}</a> */}
 					</Link>

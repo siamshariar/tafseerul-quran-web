@@ -9,7 +9,7 @@ export default function HomeLectures({ lectures }) {
 				<div className="box">
 					<h1 className="title-r">
 						<span>লেকচার সমগ্র</span>
-						<Link href={`/lectures/${youtube.uploadPlaylistID}`}><a>আরও দেখুন</a></Link>
+						<Link href={`/lectures/${youtube.uploadPlaylistID}`} legacyBehavior><a>আরও দেখুন</a></Link>
 					</h1>
 
 					<div className="row row-r">

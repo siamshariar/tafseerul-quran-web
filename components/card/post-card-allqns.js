@@ -5,14 +5,14 @@ export default function PostCardAllQns({ qn, isTab }) {
 		<div className="card card-r pc-0">
 			<div className="card-content">
 				{isTab ? (
-					<Link href={`/questions/ans/${qn.id}`} passHref>
+					<Link href={`/questions/ans/${qn.id}`} passHref legacyBehavior>
 						<div className="a">
 							<p className="paragraph-r">প্রশ্নোত্তর: {qn.id}</p>
 							<p className="paragraph-r">{qn.qus}</p>
 						</div>
 					</Link>
 				) : (
-					<Link href={`/questions/ans/${qn.id}`}>
+					<Link href={`/questions/ans/${qn.id}`} legacyBehavior>
 						<a>
 							<p className="paragraph-r">প্রশ্নোত্তর: {qn.id}</p>
 							<p className="paragraph-r">{qn.qus}</p>

@@ -14,7 +14,7 @@ export default function PostCardLecture({
 	return (
 		<div className="card card-r pc-0">
 			<div className="card-image">
-				<Link href={`/lectures/${postID}`}>
+				<Link href={`/lectures/${postID}`} legacyBehavior>
 					<a className="image-r">
 						{/* <img src={imageSrc} alt="" /> */}
 						<Image
@@ -31,7 +31,7 @@ export default function PostCardLecture({
 			</div>
 
 			<div className="card-content">
-				<Link href={`/lectures/${postID}`}>
+				<Link href={`/lectures/${postID}`} legacyBehavior>
 					<a className="heading-r">{postTitle}</a>
 				</Link>
 

@@ -22,7 +22,7 @@ const SlideCard = ({
 
       <div className="slc-layer">
           <span className="date-r">অফিসিয়াল ওয়েবসাইট</span>
-        <Link href={"/tafseer/" + postSlug}>
+        <Link href={"/tafseer/" + postSlug} legacyBehavior>
           <a>ড. আবু বকর মুহাম্মাদ যাকারিয়া</a>
         </Link>
 

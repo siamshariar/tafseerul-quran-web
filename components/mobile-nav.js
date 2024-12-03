@@ -1,12 +1,12 @@
 import { useState } from "react";
 import classNames from "classnames";
 import Link from "next/link";
-import Drawer from "@material-ui/core/Drawer";
+import Drawer from "@mui/material/Drawer";
 import { server, youtube } from "../lib/config";
 import VideoLibraryIcon from "@mui/icons-material/VideoLibrary";
 import ClassIcon from "@mui/icons-material/Class";
 import AssessmentIcon from "@mui/icons-material/Assessment";
-import { QuestionAnswer } from "@material-ui/icons";
+import QuestionAnswerIcon from "@mui/icons-material/QuestionAnswer";
 import MenuBookIcon from "@mui/icons-material/MenuBook";
 import LibraryBooksIcon from "@mui/icons-material/LibraryBooks";
 import CorporateFareIcon from "@mui/icons-material/CorporateFare";
@@ -57,7 +57,7 @@ export default function MobileNav(props) {
 
 						<ul className="m-menu">
 							<li>
-								<Link href="/">
+								<Link href="/" legacyBehavior>
 									<a onClick={(e) => props.navControl(false)(e)}>
 										<HomeIcon />
 										হোম
@@ -65,7 +65,7 @@ export default function MobileNav(props) {
 								</Link>
 							</li>
 							<li>
-								<Link href={`/lectures/${youtube.uploadPlaylistID}`}>
+								<Link href={`/lectures/${youtube.uploadPlaylistID}`} legacyBehavior>
 									<a onClick={(e) => props.navControl(false)(e)}>
 										<VideoLibraryIcon />
 										সকল ভিডিও
@@ -73,7 +73,7 @@ export default function MobileNav(props) {
 								</Link>
 							</li>
 							<li>
-								<Link href={`/lectures/PLrIXHGCtjCauqeGssSUB_fqAPTatIbds6`}>
+								<Link href={`/lectures/PLrIXHGCtjCauqeGssSUB_fqAPTatIbds6`} legacyBehavior>
 									<a onClick={(e) => props.navControl(false)(e)}>
 										<VideoLibraryIcon />
 										জুমু’আর খুতবাহ
@@ -102,7 +102,7 @@ export default function MobileNav(props) {
 											{props.tafseerPlaylists &&
 												props.tafseerPlaylists.map((item, i) => (
 													<li key={item.id + i}>
-														<Link href={`/lectures/tafseer/${item.id}`}>
+														<Link href={`/lectures/tafseer/${item.id}`} legacyBehavior>
 															<a
 																className={
 																	item.id === props.activeId ? "active" : ""
@@ -119,7 +119,7 @@ export default function MobileNav(props) {
 								{/* </Link> */}
 							</li>
 							<li>
-								<Link href={`/lectures/PLrIXHGCtjCautR06S-tWXRS_EuwaXMH_o`}>
+								<Link href={`/lectures/PLrIXHGCtjCautR06S-tWXRS_EuwaXMH_o`} legacyBehavior>
 									<a onClick={(e) => props.navControl(false)(e)}>
 										<VideoLibraryIcon />
 										সীরাত
@@ -127,7 +127,7 @@ export default function MobileNav(props) {
 								</Link>
 							</li>
 							<li>
-								<Link href={`/lectures/PLrIXHGCtjCaveTTZNZE96-yJFu-PHh_H-`}>
+								<Link href={`/lectures/PLrIXHGCtjCaveTTZNZE96-yJFu-PHh_H-`} legacyBehavior>
 									<a onClick={(e) => props.navControl(false)(e)}>
 										<VideoLibraryIcon />
 										হালাকা
@@ -155,7 +155,7 @@ export default function MobileNav(props) {
 											{props.shortVdoPlaylists &&
 												props.shortVdoPlaylists.map((item) => (
 													<li key={item.id}>
-														<Link href={`/lectures/short-video/${item.id}`}>
+														<Link href={`/lectures/short-video/${item.id}`} legacyBehavior>
 															<a
 																className={
 																	item.id === props.activeId ? "active" : ""
@@ -171,7 +171,7 @@ export default function MobileNav(props) {
 								</div>
 							</li>
 							<li>
-								<Link href="/lectures/PLrIXHGCtjCaseJSusnpnI585eTwP1vGAv">
+								<Link href="/lectures/PLrIXHGCtjCaseJSusnpnI585eTwP1vGAv" legacyBehavior>
 									<a onClick={(e) => props.navControl(false)(e)}>
 										<VideoLibraryIcon /> মাহ্‌ফিল
 									</a>
@@ -198,7 +198,7 @@ export default function MobileNav(props) {
 											{props.discussionPlaylists &&
 												props.discussionPlaylists.map((item) => (
 													<li key={item.id}>
-														<Link href={`/lectures/discussion/${item.id}`}>
+														<Link href={`/lectures/discussion/${item.id}`} legacyBehavior>
 															<a
 																className={
 																	item.id === props.activeId ? "active" : ""
@@ -214,14 +214,14 @@ export default function MobileNav(props) {
 								</div>
 							</li>
 							<li>
-								<Link href="/lectures/PLrIXHGCtjCatLBTqySuniUVXkAsMB97iO">
+								<Link href="/lectures/PLrIXHGCtjCatLBTqySuniUVXkAsMB97iO" legacyBehavior>
 									<a onClick={(e) => props.navControl(false)(e)}>
 										<VideoLibraryIcon /> প্রশ্নোত্তর
 									</a>
 								</Link>
 							</li>
 							<li>
-								<Link href="/books">
+								<Link href="/books" legacyBehavior>
 									<a onClick={(e) => props.navControl(false)(e)}>
 										<LibraryBooksIcon />
 										বইসমূহ
@@ -249,7 +249,7 @@ export default function MobileNav(props) {
 											{props.scholarsPlaylists &&
 												props.scholarsPlaylists.map((item) => (
 													<li key={item.id}>
-														<Link href={`/lectures/scholar/${item.id}`}>
+														<Link href={`/lectures/scholar/${item.id}`} legacyBehavior>
 															<a
 																className={
 																	item.id === props.activeId ? "active" : ""
@@ -266,7 +266,7 @@ export default function MobileNav(props) {
 							</li>
 
 							<li>
-								<Link href="/contact">
+								<Link href="/contact" legacyBehavior>
 									<a onClick={(e) => props.navControl(false)(e)}>
 										<MailIcon />
 										যোগাযোগ
@@ -274,7 +274,7 @@ export default function MobileNav(props) {
 								</Link>
 							</li>
 							<li>
-								<Link href="/about">
+								<Link href="/about" legacyBehavior>
 									<a onClick={(e) => props.navControl(false)(e)}>
 										<PersonIcon />
 										পরিচিতি

@@ -49,7 +49,7 @@ export default function AssunnahTrust({ isTab }) {
 											</span>
 										</Link>
 									) : (
-										<Link href="/assunnah-trust">
+										<Link href="/assunnah-trust" legacyBehavior>
 											<a className="see-more-1">
 												আরও দেখুন
 											</a>

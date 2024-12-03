@@ -75,7 +75,7 @@ export default function HomeRecentLectures({ lectures, isSmScr, isTab }) {
 								<span className="a">আরও দেখুন</span>
 							</Link>
 						) : (
-							<Link href={`/lectures/${youtube.uploadPlaylistID}`}>
+							<Link href={`/lectures/${youtube.uploadPlaylistID}`} legacyBehavior>
 								<a>আরও দেখুন</a>
 							</Link>
 						)}
@@ -105,11 +105,7 @@ export default function HomeRecentLectures({ lectures, isSmScr, isTab }) {
 											<div
 												className="col col-r s12 m6 xl3 hoverable-card"
 												key={item.id}>
-												<PostCardVideo
-													isTab={isTab}
-													item={item}
-													statistics={lectures.videoLists.videoStats}
-												/>
+												
 											</div>
 										))}
 								</Slider>

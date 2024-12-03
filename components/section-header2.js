@@ -5,7 +5,7 @@ export default function SectionHeader({ title, link }) {
     <h1 className="title-r title-2">
       <span>{title}</span>
       <div className="title-link">
-        <Link href={link} prefetch={false}>
+        <Link href={link} prefetch={false} legacyBehavior>
           <a>আরও দেখুন</a>
         </Link>
       </div>
