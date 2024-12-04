@@ -1,14 +1,9 @@
-import withPWA from 'next-pwa';
-import withTM from 'next-transpile-modules';
+const withPWA = require("next-pwa")({
+  dest: "public",
+  disable: process.env.NODE_ENV === "development",
+});
 
-/** @type {import('next').NextConfig} */
-const nextConfig = {
-  pwa: {
-    dest: 'public',
-    register: true,
-    skipWaiting: true, // Allow new service workers to take control immediately
-    maximumFileSizeToCacheInBytes: 20 * 1024 * 1024, // 20MB cache limit for larger assets
-  },
+module.exports = withPWA({
   async redirects() {
     return [
       {
@@ -31,19 +26,4 @@ const nextConfig = {
       "i.ytimg.com",
     ],
   },
-  experimental: {
-    scrollRestoration: true,
-  },
-  webpack(config) {
-    config.resolve.fallback = { fs: false, path: false };
-    return config;
-  },
-  sassOptions: {
-    includePaths: ['./styles'],
-  },
-  reactStrictMode: true,
-  optimizeFonts: true,
-  swcMinify: true,
-};
-
-export default withTM(withPWA(nextConfig));
+});

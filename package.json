@@ -14,10 +14,12 @@
 		"@emotion/styled": "^11.13.5",
 		"@fortawesome/fontawesome-free": "^6.2.1",
 		"@ionic/core": "^5.4.1",
+		"@jridgewell/sourcemap-codec": "^1.5.0",
 		"@mui/icons-material": "^5.16.8",
 		"@mui/material": "^5.16.8",
 		"@react-pdf-viewer/core": "^3.12.0",
 		"@react-pdf-viewer/default-layout": "^3.12.0",
+		"@rollup/plugin-terser": "^0.4.4",
 		"@sendgrid/mail": "^7.4.5",
 		"css-loader": "^7.1.2",
 		"html-react-parser": "^1.2.4",
@@ -30,16 +32,20 @@
 		"nodemailer": "^6.6.0",
 		"pdfjs-dist": "^2.6.347",
 		"postcss": "^8.4.49",
-		"postcss-loader": "^8.1.1",
+		"postcss-preset-env": "^10.1.1",
 		"postcss-scss": "^4.0.9",
 		"react": "^18.3.1",
 		"react-dom": "^18.3.1",
 		"react-share": "^4.4.0",
 		"react-slick": "^0.30.2",
-		"resolve-url-loader": "^5.0.0",
-		"sass": "^1.82.0",
+		"rimraf": "^6.0.1",
 		"sass-loader": "^16.0.3",
 		"slick-carousel": "^1.8.1",
 		"swr": "^2.2.5"
+	},
+	"devDependencies": {
+		"postcss-loader": "^8.1.1",
+		"resolve-url-loader": "^5.0.0",
+		"sass": "^1.82.0"
 	}
 }
