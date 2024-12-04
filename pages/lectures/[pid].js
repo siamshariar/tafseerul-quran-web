@@ -38,13 +38,13 @@ export const generateVParam = (videoID, title) => {
     const formattedTitle = encodeURIComponent((title || "").split(" ").join("=$"));
     return `${videoID}=$$=${formattedTitle}`;
 };
-  
-  
-  const parseVParam = (slug) => {
-	const [videoID, title] = slug.split("=$$=");
-	const videoTitle = title.split("=$").join(" ");
-	return { videoID, videoTitle };
-  };
+
+const parseVParam = (slug) => {
+    const [videoID, encodedTitle] = slug.split("=$$=");
+    const videoTitle = decodeURIComponent(encodedTitle).split("=$").join(" ");
+    return { videoID, videoTitle };
+};
+
 
 export default function LectureList({
 	initialVideos,
