@@ -16,7 +16,6 @@ import fetcher from "../../../lib/lecturesFetcher";
 import useOnScreen from "../../../hooks/useOnScreen";
 import VideoModal from "../../../components/modal/VideoModal4";
 import useSWRInfinite from 'swr/infinite';
-import Link from "next/link";
 // import ListIcon from "@mui/icons-material/List";
 // import SortIcon from "@mui/icons-material/Sort";
 
