@@ -7,8 +7,8 @@ const nextConfig = withTM(
     pwa: {
       dest: 'public',
       register: true,
-      skipWaiting: true, // Allow new service workers to take control immediately
-      maximumFileSizeToCacheInBytes: 20 * 1024 * 1024, // 20MB cache limit for larger assets
+      skipWaiting: true, 
+      maximumFileSizeToCacheInBytes: 20 * 1024 * 1024,
     },
     async redirects() {
       return [
@@ -42,7 +42,6 @@ const nextConfig = withTM(
     sassOptions: {
       includePaths: ['./styles'], 
     },
-
     reactStrictMode: true,
     optimizeFonts: true,
     swcMinify: true,
