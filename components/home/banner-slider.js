@@ -10,7 +10,7 @@ import Image from "next/image";
 import VideoModal from "../modal/VideoModal";
 
 export const generateVParam = (videoID, title) => {
-    const formattedTitle = (title || "").split(" ").join("=$");
+    const formattedTitle = encodeURIComponent((title || "").split(" ").join("=$"));
     return `${videoID}=$$=${formattedTitle}`;
 };
   
