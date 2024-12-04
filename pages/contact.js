@@ -3,7 +3,7 @@ import { useState, useRef } from "react";
 // import Image from "next/image";
 import Layout from "../components/layout";
 import Meta from "../components/meta";
-import Snackbar from "@material-ui/core/Snackbar";
+import Snackbar from "@mui/material/Snackbar";
 import {
 	getDiscussionPlaylists,
 	getScholarsPlaylists,

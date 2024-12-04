@@ -24,6 +24,7 @@ export default function PostCardTafseer({
 							objectFit="cover"
 							objectPosition="center center"
 							loading="eager"
+							unoptimized
 						/>
 					</a>
 				</Link>

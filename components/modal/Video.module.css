@@ -23,7 +23,6 @@
 
 .content {
   position: relative;
-  border-radius: 10px;
   overflow: hidden;
   max-width: 1200px; 
   width: 80%;
@@ -69,7 +68,7 @@
 }
 
 .title {
-  font-size: 1.4rem;
+  font-size: 1.2rem;
   font-weight: bold;
   margin: 0;
 }
@@ -105,7 +104,6 @@
     width: 100%;
     max-width: 1000;
     margin: 0;
-    border-radius: 8px;
   }
 
   .title {
@@ -124,7 +122,6 @@
     width: 84%;
     max-width: 1000px;
     margin: 0;
-    border-radius: 10px;
   }
 }
 
