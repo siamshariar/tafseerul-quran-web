@@ -79,10 +79,10 @@ export default function LectureList({
 	const isRefreshing = isValidating && data && data.length === size;
 
 	useEffect(() => {
-		if (isVisible && !isReachingEnd && !isRefreshing) {
-			setSize(size + 1);
+		if (isVisible && !isReachingEnd && !isRefreshing && datas.length > 0) {
+			setSize((prevSize) => prevSize + 1);
 		}
-	}, [isVisible, isRefreshing]);
+	}, [isVisible, isRefreshing, isReachingEnd, datas.length]);
 
 	const parseVParam = (slug) => {
 		const [videoID, title] = slug.split("=$$=");

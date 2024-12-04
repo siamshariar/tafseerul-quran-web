@@ -68,19 +68,17 @@ export default function LectureList({
 	const isLoadingInitialData = !data && !error;
 	const [modalTitle, setModalTitle] = useState(""); 
 	const [selectedVideo, setSelectedVideo] = useState(null);
-	const isLoadingMore =
-		isLoadingInitialData ||
-		(size > 0 && data && typeof data[size - 1] === "undefined");
+	const isLoadingMore = isLoadingInitialData || (size > 0 && data && typeof data[size - 1] === "undefined");
 	// const isEmpty = data?.[0]?.length === 0
 	const numberOfPages = data?.[0]?.videoLists ? data[0].videoLists.numberOfPages : 0;
 	const isReachingEnd = size === numberOfPages;
 	const isRefreshing = isValidating && data && data.length === size;
 
 	useEffect(() => {
-		if (isVisible && !isReachingEnd && !isRefreshing) {
-			setSize(size + 1);
+		if (isVisible && !isReachingEnd && !isRefreshing && datas.length > 0) {
+			setSize((prevSize) => prevSize + 1);
 		}
-	}, [isVisible, isRefreshing]);
+	}, [isVisible, isRefreshing, isReachingEnd, datas.length]);
 
 	const parseVParam = (slug) => {
 		const [videoID, title] = slug.split("=$$=");
