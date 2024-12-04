@@ -180,7 +180,6 @@ export default function LectureList({
 													<div className="col col-r s12 m6 xl3" key={item.id}>
 														<PostCardVideo2
 															isTab={isTab}
-															baseUrl={`/lectures/watch/${initPlaylistId}`}
 															item={item.snippet}
 															onClick={() => openModal(item)}
 														/>
