@@ -11,20 +11,58 @@ export default function Footer() {
 						<div className="foot-col-1">
 							<Link href="/" legacyBehavior>
 								<a className="footer-logo">
-									<Image
-										src="/img/Tafseerul-Quran-Logo.png"
-										alt=""
-										width={221}
-										height={174}
-										objectFit="cover"
-										objectPosition="left center"
+									<div
+										style={{display: "inline-block", maxWidth: "100%", overflow: "hidden", position: "relative", boxSizing: "border-box", margin: 0, }}
+									>
+										<div
+											style={{boxSizing: "border-box", display: "block", maxWidth: "100%",}}
+										>
+											<Image
+												alt=""
+												aria-hidden="true"
+												role="presentation"
+												width={200}
+												height={174}
+												src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjIxIiBoZWlnaHQ9IjE3NCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2ZXJzaW9uPSIxLjEiLz4="
+												style={{
+												maxWidth: "100%",
+												display: "block",
+												margin: 0,
+												border: "none",
+												padding: 0,
+												}}
+											/>
+										</div>
+										<Image
+											src="/img/Tafseerul-Quran-Logo.png"
+											alt=""
+											width={221}
+											height={174}
+											style={{
+											visibility: "inherit",
+											position: "absolute",
+											inset: 0,
+											boxSizing: "border-box",
+											padding: 0,
+											border: "none",
+											margin: "auto",
+											display: "block",
+											width: 0,
+											height: 0,
+											minWidth: "100%",
+											maxWidth: "100%",
+											minHeight: "100%",
+											maxHeight: "100%",
+											objectFit: "cover",
+											objectPosition: "left center",
+										}}
 										loading="eager"
 										unoptimized
-									/>
+										/>
+									</div>
 								</a>
 							</Link>
 						</div>
-
 						<div className="foot-col-2">
 							<h3 className="title-s">আমাদের সম্পর্কে</h3>
 							<p>

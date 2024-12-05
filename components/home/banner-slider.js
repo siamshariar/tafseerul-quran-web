@@ -255,16 +255,20 @@ export default function BannerSlider({ first100Videos, isSmScr, isTab }) {
 										</div>
 										<div className="col col-r s12 m6 l6 ">
 											<div className="bcard">
-												<div className="h3-quote-right">
+												<div
+													className="h3-quote-right"
+													onClick={() => window.open('https://drive.google.com/drive/folders/1QgDfUvw9DYtDwbuoOokBq5tMewuA5IR6?usp=drive_link', '_blank')}
+												>
 													<a
 														href="https://drive.google.com/drive/folders/1QgDfUvw9DYtDwbuoOokBq5tMewuA5IR6?usp=drive_link"
-														target="_blank">
+														target="_blank"
+														style={{ position: 'absolute', inset: 0, zIndex: 10 }}
+													>
 														<Image
 															src="/img/audio-dn.png"
 															alt=""
-															layout="fill"
-															objectFit="contain"
-															objectPosition="center center"
+															fill={true}
+															style={{ objectFit: 'contain', objectPosition: 'center' }}
 															loading="eager"
 															unoptimized
 														/>

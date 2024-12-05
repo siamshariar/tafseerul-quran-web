@@ -367,6 +367,7 @@ html {
 }
 
 // home video section title
+
 .title-r {
 	font-size: 15px;
 	line-height: 1;
@@ -376,7 +377,7 @@ html {
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
-	a:not(.see-more) {
+	span:not(.see-more) {
 		line-height: 17px;
 		color: #fff;
 		display: inline-block;
@@ -463,7 +464,7 @@ html {
 		margin-bottom: 2rem;
 	}
 
-	.title-r a:not(.see-more) {
+	.title-r span:not(.see-more) {
 		max-width: 180px;
 	}
 
@@ -569,6 +570,7 @@ html {
 	padding: 2px;
 	padding-bottom: 0;
 	word-break: break-word;
+	cursor: pointer;
 }
 
 // responsive

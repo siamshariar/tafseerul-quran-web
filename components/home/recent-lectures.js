@@ -114,7 +114,7 @@ export default function HomeRecentLectures({
 						<div className="box">
 							<h1 className="title-r">
 								{/* <Link href={link}> */}
-								<a className="title"> {title}</a>
+								<span className="title"> {title}</span>
 								{/* </Link> */}
 								{/* <span className="title">{lectures.title || title}</span> */}
 								{isTab ? (

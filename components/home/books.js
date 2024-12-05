@@ -9,7 +9,7 @@ export default function HomeBooks({ books, isSmScr, isTab }) {
 					<h1 className="title-r">
 						{/* <span>বই সমূহ</span> */}
 						{/* <Link href="/books"> */}
-						<a className="title">বই সমূহ</a>
+						<span className="title">বই সমূহ</span>
 						{/* </Link> */}
 						{isTab ? (
 							<Link href="/books">
@@ -32,5 +32,6 @@ export default function HomeBooks({ books, isSmScr, isTab }) {
 				</div>
 			</div>
 		</section>
+		
 	);
 }
