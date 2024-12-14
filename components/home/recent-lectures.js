@@ -62,6 +62,7 @@ export default function HomeRecentLectures({
 
 	const [selectedVideo, setSelectedVideo] = useState(null);
 	const [modalTitle, setModalTitle] = useState(""); 
+	const [isModalOpen, setModalOpen] = useState(false);
 
 	useEffect(() => {
 		const params = new URLSearchParams(window.location.search);
@@ -75,34 +76,32 @@ export default function HomeRecentLectures({
 	  }, []);
 
 
-	  const openModal = (item) => {
-		const id = item?.snippet?.resourceId?.videoId || item?.id;
-		const title = item?.snippet?.title || item?.title || "Untitled";
-		const description = item?.snippet?.description || item?.description || "No description available";
-	
-		if (!id) {
-			console.error("Invalid item structure, missing video ID:", item);
-			return;
-		}
-	
+	  const openModal = ({ id, title, description }) => {
 		setSelectedVideo({ id, title, description });
 		setModalTitle(title);
-	
+		setModalOpen(true);
+	  
 		const urlParams = new URLSearchParams(window.location.search);
 		urlParams.set("v", generateVParam(id, title));
-		const updatedUrl = `/lectures${window.location.pathname}?${urlParams.toString()}`;
+		const basePath = window.location.pathname.startsWith("/lectures")
+		  ? window.location.pathname
+		  : `/lectures${window.location.pathname}`;
+		const updatedUrl = `${basePath}?${urlParams.toString()}`;
 		window.history.replaceState(null, "", updatedUrl);
-	};
-	
+	  };
+	  
+	  
 	  const closeModal = () => {
 		setSelectedVideo(null);
 		setModalTitle("");
-	
+		setModalOpen(false);
+	  
 		const urlParams = new URLSearchParams(window.location.search);
 		urlParams.delete("v");
-		const updatedUrl = `${window.location.pathname.replace('/lectures', '')}${
-			urlParams.toString() ? `?${urlParams.toString()}` : ''
-		  }`;
+		const basePath = window.location.pathname.replace("/lectures", "");
+		const updatedUrl = `${basePath}${
+		  urlParams.toString() ? `?${urlParams.toString()}` : ""
+		}`;
 		window.history.replaceState(null, "", updatedUrl);
 	  };
 

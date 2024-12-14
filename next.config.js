@@ -8,12 +8,12 @@ module.exports = withPWA({
     return [
       {
         source: "/lectures",
-        destination: "/lectures/UUbMys3ID_1S8D1mZuYkoG2A",
+        destination: "/lectures/UU3kG-1vBavgcATRxs0XRFQw",
         permanent: true,
       },
       {
         source: "/opt_lecture",
-        destination: "/opt_lecture/UUbMys3ID_1S8D1mZuYkoG2A",
+        destination: "/opt_lecture/UU3kG-1vBavgcATRxs0XRFQw",
         permanent: true,
       },
     ];

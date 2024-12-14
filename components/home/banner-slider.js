@@ -9,16 +9,18 @@ import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import VideoModal from "../modal/VideoModal";
 
+
 export const generateVParam = (videoID, title) => {
-    const formattedTitle = encodeURIComponent((title || "").split(" ").join("=$"));
+    const formattedTitle = (title || "").split(" ").join("=$");
     return `${videoID}=$$=${formattedTitle}`;
 };
-
-const parseVParam = (slug) => {
-    const [videoID, encodedTitle] = slug.split("=$$=");
-    const videoTitle = decodeURIComponent(encodedTitle).split("=$").join(" ");
-    return { videoID, videoTitle };
-};
+  
+  
+  const parseVParam = (slug) => {
+	const [videoID, title] = slug.split("=$$=");
+	const videoTitle = title.split("=$").join(" ");
+	return { videoID, videoTitle };
+  }
 
 
 export default function BannerSlider({ first100Videos, isSmScr, isTab }) {
@@ -93,7 +95,6 @@ export default function BannerSlider({ first100Videos, isSmScr, isTab }) {
 		}
 	  }, []);
 
-
 	  const openModal = (item) => {
 		const id = item?.snippet?.resourceId?.videoId || item?.id;
 		const title = item?.snippet?.title || item?.title || "Untitled";
@@ -109,21 +110,31 @@ export default function BannerSlider({ first100Videos, isSmScr, isTab }) {
 	
 		const urlParams = new URLSearchParams(window.location.search);
 		urlParams.set("v", generateVParam(id, title));
-		const updatedUrl = `/lectures${window.location.pathname}?${urlParams.toString()}`;
+		
+		// Ensure /lectures is added only once
+		const basePath = window.location.pathname.startsWith('/lectures') 
+			? window.location.pathname 
+			: `/lectures${window.location.pathname}`;
+	
+		const updatedUrl = `${basePath}?${urlParams.toString()}`;
 		window.history.replaceState(null, "", updatedUrl);
 	};
 	
-	  const closeModal = () => {
+	
+	
+	const closeModal = () => {
 		setSelectedVideo(null);
 		setModalTitle("");
 	
 		const urlParams = new URLSearchParams(window.location.search);
 		urlParams.delete("v");
-		const updatedUrl = `${window.location.pathname.replace('/lectures', '')}${
-			urlParams.toString() ? `?${urlParams.toString()}` : ''
-		  }`;
+	
+		// Remove the `/lectures` prefix if it's not part of the actual route
+		const basePath = window.location.pathname.replace('/lectures', '');
+		const updatedUrl = `${basePath}${urlParams.toString() ? `?${urlParams.toString()}` : ''}`;
 		window.history.replaceState(null, "", updatedUrl);
-	  };
+	};
+	
 
 
 	return (
