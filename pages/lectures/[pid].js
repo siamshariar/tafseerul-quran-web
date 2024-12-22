@@ -183,8 +183,7 @@ export default function LectureList({
 						<div className="box">
 							<div className="row row-r">
 								{/*{isEmpty ? <p>No records found!</p> : null}*/}
-								{datas &&
-									datas.map((data) => {
+								{(datas.length > 0 ? datas : initialVideos).map((data) => {
 										return (
 											data.videoLists.videos &&
 											data.videoLists.videos.map((item) => {
