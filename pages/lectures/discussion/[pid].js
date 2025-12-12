@@ -59,7 +59,7 @@ export default function LectureList({
 	const { data, error, mutate, size, setSize, isValidating } = useSWRInfinite(
 		(...args) => getKey(...args, initPlaylistId),
 		fetcher,
-		{ initialData: initialVideos, revalidateOnMount: true }
+		{ initialData: initialVideos, revalidateOnMount: false }
 	);
 
 	const datas = data ? [].concat(...data) : [];
@@ -263,7 +263,7 @@ export async function getStaticProps({ params }) {
 			shortVdoPlaylistsTitle: shortVdoPlaylists.playlistsTitle,
 			scholarsPlaylistsTitle: scholarsPlaylists.playlistsTitle,
 		},
-		revalidate: 21600,
+		revalidate: 3600,
 	};
 }
 
